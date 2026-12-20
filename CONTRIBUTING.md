@@ -172,12 +172,17 @@ cargo install sccache --locked
 
 ### Setup
 
+The project uses standard TypeScript decorators to match Babylon.js. Keep `experimentalDecorators` disabled and use the `ES2022` target so TypeScript lowers decorators for webpack and browsers.
+
 After installing the dependencies, run the following commands:
 
 ```bash
 npm install
 npm run build-wasm-all # for code generation
 ```
+
+All eight generated WASM variants are required for TypeScript checking, even when the playground uses only one. Finish WASM generation before starting webpack; do not run WASM builds concurrently with the development server because the build scripts remove and recreate their output directories.
+
 ### Build
 
 For run the development server with the test playground:
@@ -200,8 +205,12 @@ npm run build-lib
 
 ## Playground note
 
-When you run `npm start`, the resources in `res/private_test` will not be provided, so there will be errors in the browser.
+The default page at `https://localhost:20310/` opens the MMD demo with the bundled `matcap_sample.pmx` model. You can load a PMX/PMD file together with its textures, select a folder containing one model, and optionally load a VMD motion. This demo uses the JavaScript animation runtime with the single-threaded WASM/Bullet physics engine, gravity, and ground collision. Hair and clothing simulation requires rigid bodies and joints in the model; the page displays their counts.
+
+The original WASM physics scene is available at `https://localhost:20310/?scene=wasm-physics`. The resources in `res/private_test` will not be provided, so that scene will report errors unless you supply its assets.
 
 Due to licensing issues, all files, from common test cases to extreme edge cases, cannot be included in the repository.
 
 Therefore, it may be difficult to perfectly reproduce some tests.
+
+The existing PMX viewer/converter is available at `https://localhost:20310/?scene=pmx-converter`.

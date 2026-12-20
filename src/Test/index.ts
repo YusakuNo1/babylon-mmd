@@ -1,5 +1,13 @@
 import { BaseRuntime } from "./baseRuntime";
-import { SceneBuilder } from "./Scene/wasmPhysicsTestScene";
+
+const SceneName = new URLSearchParams(window.location.search).get("scene");
+const { SceneBuilder } = await (
+    SceneName === "pmx-converter"
+        ? import("./Scene/pmxConverterScene")
+        : SceneName === "wasm-physics"
+            ? import("./Scene/wasmPhysicsTestScene")
+            : import("./Scene/mmdDemoScene")
+);
 
 const Canvas = document.createElement("canvas");
 Canvas.style.width = "100%";

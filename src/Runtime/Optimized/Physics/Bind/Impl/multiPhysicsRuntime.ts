@@ -210,7 +210,8 @@ export class MultiPhysicsRuntime implements IPhysicsRuntime {
         }
 
         this._inner.dispose();
-        this._physicsWorld.dispose();
+        // Runtime disposal already waited for physics and freed the lock's memory.
+        this._physicsWorld.dispose(true);
 
         this.onSyncObservable.clear();
         this.onTickObservable.clear();

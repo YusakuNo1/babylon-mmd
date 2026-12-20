@@ -1,11 +1,11 @@
 {
     "compilerOptions": {
-        "target": "ESNext",
+        "target": "ES2022",
         "module": "ESNext",
         "strict": true,
         "esModuleInterop": true,
         "moduleResolution": "bundler",
-        "experimentalDecorators": true,
+        "experimentalDecorators": false,
         "forceConsistentCasingInFileNames": true,
         "noEmitOnError": true,
         "noImplicitAny": true,

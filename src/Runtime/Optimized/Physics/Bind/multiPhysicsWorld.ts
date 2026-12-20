@@ -42,7 +42,7 @@ class MultiPhysicsWorldInner {
         this._referenceCount = 0;
     }
 
-    public dispose(fromPointer: boolean): void {
+    public dispose(fromPointer: boolean, runtimeDisposed = false): void {
         if (this._referenceCount > 0) {
             throw new Error("Cannot dispose physics world while it still has references");
         }
@@ -54,7 +54,7 @@ class MultiPhysicsWorldInner {
         if (!fromPointer) {
             const runtime = this._runtime.deref();
             if (runtime !== undefined) {
-                runtime.lock.wait();
+                if (!runtimeDisposed) runtime.lock.wait();
                 runtime.wasmInstance.destroyMultiPhysicsWorld(this._ptr);
             }
         }
@@ -370,13 +370,14 @@ export class MultiPhysicsWorld {
 
     /**
      * Disposes the physics world
+     * @param runtimeDisposed Whether the owning runtime has already been disposed and freed its lock
      */
-    public dispose(): void {
+    public dispose(runtimeDisposed = false): void {
         if (this._inner.ptr === 0) {
             return;
         }
 
-        this._inner.dispose(this._fromPointer);
+        this._inner.dispose(this._fromPointer, runtimeDisposed);
 
         if (!this._fromPointer) {
             const registry = MultiPhysicsWorldRegistryMap.get(this._runtime.wasmInstance);
